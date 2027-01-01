@@ -1,11 +1,20 @@
-# DASH — Indian Car Spec & Warranty Explorer
+# Car Warranty Explorer
 
-A single-page explorer for Indian car specifications, warranty estimates, and approximate pricing.
+A static car comparison website with warranty, pricing, performance and specification information.
 
 ## Run locally
 
-Open `index.html` in a browser. Car images are stored under `assets/cars/` and load without a network connection.
+Extract the included car images from the repository root before opening the site.
 
-## Notes
+```sh
+tar -xzf car-images.tar.gz
+python3 -m http.server 8000
+```
 
-Specifications, warranty details, ranges, and prices are approximate and can vary by variant, location, and offer. Confirm current details with the manufacturer or dealer before purchase. See `assets/cars/ATTRIBUTIONS.md` for image credits.
+Open http://localhost:8000 in your browser. The extracted images are placed in `assets/cars/`. Image credits are included in the archive.
+
+## Live site
+
+https://andmxsai-stack.github.io/car-warranty-explorer-local/
+
+GitHub Actions extracts the image archive and publishes the site to GitHub Pages on pushes to `main`.

@@ -1,4 +1,4 @@
-name: Publish DASH to GitHub Pages
+name: Publish Car Warranty Explorer
 
 on:
   push:
@@ -25,6 +25,10 @@ jobs:
           mkdir -p _site
           cp index.html .nojekyll _site/
           tar -xzf car-images.tar.gz -C _site
+          for file in _site/assets/cars/*.webp; do
+            lower="$(printf %s "$file" | tr "[:upper:]" "[:lower:]")"
+            if [ "$file" != "$lower" ]; then mv "$file" "$lower"; fi
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
